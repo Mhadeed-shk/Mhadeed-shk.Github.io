@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Hadeed — Business Strategy, Growth & AI Systems</title>
+  <meta name="description" content="Executive portfolio of Muhammad Hadeed: Bridging Computer Science, AI & Data Analytics with Business Strategy, Digital Marketing, Paid Ads, and SEO." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond / Instrument Serif for editorial luxury + Plus Jakarta Sans / JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#09090B',
+              900: '#101013',
+              850: '#16161A',
+              800: '#1E1E24',
+            },
+            alabaster: {
+              50: '#FAF9F6',
+              100: '#F3F1EC',
+              200: '#E5E2DA',
+            },
+            champagne: {
+              400: '#D4B886',
+              500: '#C5A267',
+              600: '#9E7E46',
+            },
+          },
+          letterSpacing: {
+            tightest: '-0.03em',
+            widest: '0.18em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Custom Tokens & Scrollbar */
+    :root {
+      --bg-primary: #FAF9F6;
+      --bg-secondary: #F3F1EC;
+      --text-primary: #111113;
+      --text-secondary: #52525B;
+      --border-subtle: rgba(17, 17, 19, 0.1);
+      --accent: #9E7E46;
+    }
+
+    html.dark {
+      --bg-primary: #09090B;
+      --bg-secondary: #101013;
+      --text-primary: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --accent: #D4B886;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Architectural Grid Overlay */
+    .architectural-grid {
+      background-size: 64px 64px;
+      background-image: 
+        linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
+    }
+
+    /* Smooth Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Editorial Hairline Card Hover */
+    .editorial-card {
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .editorial-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    /* Custom Selection */
+    ::selection {
+      background-color: rgba(197, 162, 103, 0.25);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:text-current">
+
+  <!-- Toast Notification Banner (No alert() used anywhere) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-obsidian-900 dark:bg-alabaster-50 text-alabaster-50 dark:text-obsidian-950 shadow-2xl border border-white/10 dark:border-black/10 text-sm font-medium">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-champagne-400 dark:text-champagne-600 shrink-0"></i>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAF9F6]/85 dark:bg-[#09090B]/85 border-b border-black/10 dark:border-white/10 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-18 py-4 flex items-center justify-between">
+      <!-- Brand Monogram -->
+      <a href="#top" class="group flex items-center gap-3 focus:outline-none">
+        <span class="w-9 h-9 rounded-lg border border-black/15 dark:border-white/15 flex items-center justify-center font-serif text-xl tracking-tight group-hover:border-champagne-500 transition-colors">
+          MH
+        </span>
+        <div class="flex flex-col">
+          <span class="text-sm font-semibold tracking-tight leading-none">Muhammad Hadeed</span>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mt-1">Strategy × AI Systems</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 text-sm text-zinc-600 dark:text-zinc-400">
+        <a href="#thesis" class="hover:text-black dark:hover:text-white transition-colors">Dual Thesis</a>
+        <a href="#experience" class="hover:text-black dark:hover:text-white transition-colors">Experience</a>
+        <a href="#projects" class="hover:text-black dark:hover:text-white transition-colors">Engineering Work</a>
+        <a href="#credentials" class="hover:text-black dark:hover:text-white transition-colors">Capabilities</a>
+      </nav>
+
+      <!-- Actions: Theme Toggle + Primary Contact CTA -->
+      <div class="flex items-center gap-3">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-2.5 rounded-lg border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-champagne-500 transition-colors">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-obsidian-950 dark:bg-alabaster-50 text-alabaster-50 dark:text-obsidian-950 text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition-opacity">
+          <span>Initiate Inquiry</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="md:hidden p-2.5 rounded-lg border border-black/10 dark:border-white/10">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-black/10 dark:border-white/10 bg-[#FAF9F6] dark:bg-[#09090B] px-5 py-5 space-y-3">
+      <a href="#thesis" class="block py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 mobile-link">Dual Thesis</a>
+      <a href="#experience" class="block py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 mobile-link">Experience & Impact</a>
+      <a href="#projects" class="block py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 mobile-link">Engineering Work</a>
+      <a href="#credentials" class="block py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 mobile-link">Skills & Credentials</a>
+      <a href="#contact" class="block py-2.5 mt-2 text-center rounded-lg bg-obsidian-950 dark:bg-alabaster-50 text-alabaster-50 dark:text-obsidian-950 text-xs font-semibold uppercase tracking-wider mobile-link">Initiate Inquiry</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO SECTION -->
+    <section class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-black/10 dark:border-white/10 overflow-hidden">
+      <div class="absolute inset-0 architectural-grid pointer-events-none"></div>
+
+      <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Executive Status Pill -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/[0.03] backdrop-blur-sm mb-8">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+            Karachi, Pakistan • Open to Strategy, Growth & AI Roles
+          </span>
+        </div>
+
+        <!-- Editorial Headline -->
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-[4.5rem] leading-[1.06] tracking-tight max-w-4xl font-normal">
+          Where <span class="italic text-champagne-600 dark:text-champagne-400">algorithmic rigor</span> meets commercial brand growth.
+        </h1>
+
+        <!-- Concise Value Proposition -->
+        <p class="mt-7 text-base sm:text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed font-light">
+          I am <strong class="font-semibold text-zinc-900 dark:text-zinc-100">Muhammad Hadeed</strong>—a hybrid Business Strategist, Growth & Digital Marketing Lead, and Computer Science practitioner building data-backed acquisition engines and real-time AI & computer vision systems.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href="#projects" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-obsidian-950 dark:bg-alabaster-50 text-alabaster-50 dark:text-obsidian-950 text-sm font-semibold tracking-wide hover:opacity-90 transition-all shadow-sm">
+            <span>Explore Selected Work</span>
+            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl border border-black/15 dark:border-white/15 bg-transparent hover:border-champagne-500 text-sm font-medium transition-colors">
+            <span>Discuss a Mandate</span>
+          </a>
+        </div>
+
+        <!-- Quick Highlight Strip -->
+        <div class="mt-16 pt-8 border-t border-black/10 dark:border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <div>
+            <p class="text-[11px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Current Leadership</p>
+            <p class="mt-1.5 text-sm sm:text-base font-semibold">Social Media & Business Strategist</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Maestro Designers (Jan 2025 – Present)</p>
+          </div>
+          <div>
+            <p class="text-[11px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Academic Foundation</p>
+            <p class="mt-1.5 text-sm sm:text-base font-semibold">BS Computer Science (3.3 CGPA)</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">2022 – 2026 • GCE A-Levels CS</p>
+          </div>
+          <div>
+            <p class="text-[11px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Growth Execution</p>
+            <p class="mt-1.5 text-sm sm:text-base font-semibold">Paid Ads, SEO & Brand Strategy</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Full-Funnel Demand & Conversion</p>
+          </div>
+          <div>
+            <p class="text-[11px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Technical Specialization</p>
+            <p class="mt-1.5 text-sm sm:text-base font-semibold">AI, Computer Vision & SQL</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Data Analyst Certified (2026)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DUAL-STRENGTH / EXECUTIVE THESIS SECTION -->
+    <section id="thesis" class="py-20 sm:py-28 border-b border-black/10 dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="reveal max-w-3xl">
+          <span class="text-xs font-mono uppercase tracking-widest text-champagne-600 dark:text-champagne-400">01 / The Dual Advantage</span>
+          <h2 class="mt-3 font-serif text-3xl sm:text-5xl tracking-tight leading-tight">
+            Most strategists guess at data. Most engineers overlook market demand.
+          </h2>
+          <p class="mt-4 text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
+            Operating at the intersection of Computer Science and commercial brand management enables an evidence-based approach to growth—where creative positioning is validated by analytics and technical systems are built around human adoption.
+          </p>
+        </div>
+
+        <!-- Two-Pillar Comparative Architecture + Synthesis Bridge -->
+        <div class="reveal mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Pillar I: Business & Growth -->
+          <div class="lg:col-span-5 p-7 sm:p-8 rounded-2xl bg-[#F3F1EC] dark:bg-[#101013] editorial-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300">Pillar I — Commercial</span>
+                <i data-lucide="trending-up" class="w-5 h-5 text-champagne-600 dark:text-champagne-400"></i>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl">Business Strategy & Growth</h3>
+              <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Architecting cohesive brand positioning, search visibility, and paid acquisition funnels that convert attention into measurable market presence.
+              </p>
+              <ul class="mt-6 space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne-600 dark:text-champagne-400 mt-0.5">—</span>
+                  <span>Multi-channel Paid Advertising & Conversion Rate Optimization</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne-600 dark:text-champagne-400 mt-0.5">—</span>
+                  <span>Technical & Content Search Engine Optimization (SEO)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne-600 dark:text-champagne-400 mt-0.5">—</span>
+                  <span>Cross-Platform Brand Governance & Audience Research</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Center Connector Bridge -->
+          <div class="lg:col-span-2 flex flex-col items-center justify-center py-4 lg:py-0">
+            <div class="w-12 h-12 rounded-full border border-champagne-500/40 bg-champagne-500/10 flex items-center justify-center text-champagne-600 dark:text-champagne-400 font-serif text-2xl">
+              &amp;
+            </div>
+            <span class="mt-2 text-[11px] font-mono uppercase tracking-widest text-zinc-500 text-center">Unified Execution</span>
+          </div>
+
+          <!-- Pillar II: Computer Science & AI -->
+          <div class="lg:col-span-5 p-7 sm:p-8 rounded-2xl bg-[#F3F1EC] dark:bg-[#101013] editorial-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300">Pillar II — Technical</span>
+                <i data-lucide="cpu" class="w-5 h-5 text-champagne-600 dark:text-champagne-400"></i>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl">CS, AI & Data Analytics</h3>
+              <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Designing low-latency computer vision pipelines, structured relational databases, and analytical workflows grounded in algorithmic efficiency.
+              </p>
+              <ul class="mt-6 space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne-600 dark:text-champagne-400 mt-0.5">—</span>
+                  <span>Real-Time Computer Vision & Deep Learning (PyTorch, OpenCV)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne-600 dark:text-champagne-400 mt-0.5">—</span>
+                  <span>Relational Data Modeling & High-Integrity SQL Architecture</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne-600 dark:text-champagne-400 mt-0.5">—</span>
+                  <span>Applied Data Analytics & Algorithmic Problem Solving</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EXPERIENCE & IMPACT SECTION -->
+    <section id="experience" class="py-20 sm:py-28 border-b border-black/10 dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-champagne-600 dark:text-champagne-400">02 / Leadership & Mandate</span>
+            <h2 class="mt-3 font-serif text-3xl sm:text-5xl tracking-tight">Experience & Strategic Impact</h2>
+          </div>
+          <p class="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+            Commercial Brand & Growth Execution
+          </p>
+        </div>
+
+        <!-- Maestro Designers Executive Case Card -->
+        <div class="reveal rounded-2xl p-7 sm:p-10 bg-[#F3F1EC] dark:bg-[#101013] editorial-card">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-8 border-b border-black/10 dark:border-white/10">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-champagne-600 dark:text-champagne-400 mb-2">
+                <span>Jan 2025 – Present</span>
+                <span>•</span>
+                <span>1.5 Years</span>
+              </div>
+              <h3 class="font-serif text-3xl sm:text-4xl">Social Media Manager & Business Strategist</h3>
+              <p class="text-base sm:text-lg font-medium text-zinc-700 dark:text-zinc-300 mt-1">Maestro Designers</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono border border-black/10 dark:border-white/10">Business Strategy</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono border border-black/10 dark:border-white/10">Paid Ads</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono border border-black/10 dark:border-white/10">SEO</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono border border-black/10 dark:border-white/10">Brand Growth</span>
+            </div>
+          </div>
+
+          <!-- Core Responsibilities & Strategic Approach -->
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 space-y-5">
+              <h4 class="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Core Mandate & Execution</h4>
+              <ul class="space-y-4 text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <i data-lucide="compass" class="w-5 h-5 text-champagne-600 dark:text-champagne-400 shrink-0 mt-0.5"></i>
+                  <span><strong>Business & Digital Growth Strategy:</strong> Formulate and execute comprehensive business and digital marketing roadmaps designed to accelerate brand authority and expand market presence.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i data-lucide="bar-chart-3" class="w-5 h-5 text-champagne-600 dark:text-champagne-400 shrink-0 mt-0.5"></i>
+                  <span><strong>Paid Acquisition & Advanced SEO:</strong> Oversee all paid advertising campaigns alongside targeted Search Engine Optimization (SEO) initiatives to maximize qualified web traffic and conversion efficiency.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i data-lucide="layers" class="w-5 h-5 text-champagne-600 dark:text-champagne-400 shrink-0 mt-0.5"></i>
+                  <span><strong>Data-Informed Content Optimization:</strong> Elevate cross-platform brand engagement metrics by continuously refining content delivery through performance analytics and structured market research.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Editable KPI / Impact Highlights Box (Grounded, No Fabricated Revenue) -->
+            <div class="lg:col-span-5 rounded-xl p-6 bg-white/70 dark:bg-white/[0.03] border border-black/10 dark:border-white/10 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Impact Framework</span>
+                  <span class="text-[11px] font-mono text-champagne-600 dark:text-champagne-400">Live Portfolio Slot</span>
+                </div>
+                <p class="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+                  Key performance benchmarks tracked across paid search/social, organic SEO visibility, and cross-platform engagement:
+                </p>
+
+                <div class="mt-5 grid grid-cols-2 gap-4">
+                  <div class="p-3.5 rounded-lg border border-black/10 dark:border-white/10">
+                    <p class="font-serif text-2xl text-zinc-900 dark:text-zinc-100">Full-Funnel</p>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Paid Ads & SEO Alignment</p>
+                  </div>
+                  <div class="p-3.5 rounded-lg border border-black/10 dark:border-white/10">
+                    <p class="font-serif text-2xl text-zinc-900 dark:text-zinc-100">Multi-Channel</p>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Cross-Platform Brand Growth</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+                <span>Detailed campaign case studies available upon inquiry</span>
+                <a href="#contact" class="font-semibold text-zinc-900 dark:text-zinc-100 underline underline-offset-4 hover:text-champagne-600">Request Brief</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS SHOWCASE (FILTERABLE) -->
+    <section id="projects" class="py-20 sm:py-28 border-b border-black/10 dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-champagne-600 dark:text-champagne-400">03 / Engineering & Systems</span>
+            <h2 class="mt-3 font-serif text-3xl sm:text-5xl tracking-tight">Selected Technical Projects</h2>
+          </div>
+
+          <!-- Filter Controls -->
+          <div role="tablist" aria-label="Filter projects by domain" class="inline-flex flex-wrap gap-2 p-1.5 rounded-xl bg-[#F3F1EC] dark:bg-[#101013] border border-black/10 dark:border-white/10">
+            <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium bg-obsidian-950 dark:bg-alabaster-50 text-alabaster-50 dark:text-obsidian-950 transition-all">
+              All Systems (3)
+            </button>
+            <button type="button" data-filter="ai-cv" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-all">
+              AI & Computer Vision
+            </button>
+            <button type="button" data-filter="data-db" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-all">
+              Database Architecture
+            </button>
+          </div>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+          
+          <!-- Project 1: Sign Language Conversion System -->
+          <article data-category="ai-cv" class="project-card reveal rounded-2xl p-7 bg-[#F3F1EC] dark:bg-[#101013] editorial-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono uppercase tracking-wider bg-champagne-500/15 text-champagne-600 dark:text-champagne-400 border border-champagne-500/30">
+                  Capstone • Ongoing
+                </span>
+                <span class="text-xs font-mono text-zinc-500">01</span>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-[1.75rem] leading-snug">
+                Sign Language Conversion System
+              </h3>
+
+              <div class="mt-5 space-y-3.5 text-sm">
+                <div>
+                  <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">Problem & Objective</span>
+                  <p class="mt-1 text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                    Bridging real-time communication barriers for hearing-impaired individuals by translating dynamic American Sign Language (ASL) gestures into instant English text and audible speech.
+                  </p>
+                </div>
+
+                <div>
+                  <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">Engineering Outcome</span>
+                  <p class="mt-1 text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                    Engineered a multi-hand landmark tracking and inference pipeline capable of recognizing continuous sign gestures with minimal latency.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-black/10 dark:border-white/10">
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10">Python</span>
+                <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10">OpenCV</span>
+                <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10">MediaPipe</span>
+                <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10">TensorFlow / PyTorch</span>
+                <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10">TTS APIs</span>
+              </div>
+
+              <!-- Placeholder Repository / Demo Action Bar -->
+              <div class="flex items-center justify-between text-xs font-medium">
+                <button type="button" onclick="triggerRepoNotice('Sign Language Conversion System')" class="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-champagne-600 dark:hover:text-champagne-400 transition-colors">
+                  <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                  <span>Repository / Architecture</span>
+                </button>
+                <span class="font-mono text-[11px] text-zinc-400">CV + NLP/TTS</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Hand Gesture Controlled Robotic Car -->
+          <article data-category="ai-cv" class="project-card reveal rounded-2xl p-7 bg-[#F3F1EC] dark:bg-[#101013] editorial-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono uppercase tracking-wider bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-300 border border-black/10 dark:border-white/10">
+                  Computer Vision × IoT
+                </span>
+                <span class="text-xs font-mono text-zinc-500">02</span>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-[1.75rem] leading-snug">
+                Hand Gesture Controlled Robotic Car
+              </h3>
+
+              <div class="mt-5 space-y-3.5 text-sm">
+                <div>
+                  <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">Problem & Objective</span>
+                  <p class="mt-1 text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                    Replacing physical controllers with contactless, intuitive human-machine interaction by translating real-time hand kinematics into localized vehicular actuation.
+                  </p>
+                </div>
+
+                <div>
+                  <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">Engineering Outcome</span>
+                  <p class="mt-1 text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                    Achieved high spatial accuracy and real-time response times by mapping algorithmic visual hand coordinates directly into wireless hardware signals.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-black/10 dark:border-white/10">
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10">Python</span>
+                <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10">OpenCV</span>
+                <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10">MediaPipe</span>
+                <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10">Arduino</span>
+                <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10">Wireless Modules</span>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-medium">
+                <button type="button" onclick="triggerRepoNotice('Hand Gesture Controlled Robotic Car')" class="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-champagne-600 dark:hover:text-champagne-400 transition-colors">
+                  <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                  <span>Source & Hardware Spec</span>
+                </button>
+                <span class="font-mono text-[11px] text-zinc-400">Embedded CV</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Hospital Database Management System -->
+          <article data-category="data-db" class="project-card reveal rounded-2xl p-7 bg-[#F3F1EC] dark:bg-[#101013] editorial-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono uppercase tracking-wider bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-300 border border-black/10 dark:border-white/10">
+                  Enterprise Relational DB
+                </span>
+                <span class="text-xs font-mono text-zinc-500">03</span>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-[1.75rem] leading-snug">
+                Hospital Database Management System
+              </h3>
+
+              <div class="mt-5 space-y-3.5 text-sm">
+                <div>
+                  <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">Problem & Objective</span>
+                  <p class="mt-1 text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                    Centralizing fragmented healthcare operations—patient records, clinical appointment scheduling, and multi-department staff allocations—into a normalized, fault-tolerant schema.
+                  </p>
+                </div>
+
+                <div>
+                  <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">Engineering Outcome</span>
+                  <p class="mt-1 text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                    Architected optimized SQL queries, indexing strategies, and strict referential integrity constraints to guarantee reliable, high-throughput data retrieval.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-black/10 dark:border-white/10">
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10">SQL</span>
+                <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10">MySQL</span>
+                <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10">PostgreSQL</span>
+                <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10">Relational Schema</span>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-medium">
+                <button type="button" onclick="triggerRepoNotice('Hospital Database Management System')" class="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-champagne-600 dark:hover:text-champagne-400 transition-colors">
+                  <i data-lucide="database" class="w-3.5 h-3.5"></i>
+                  <span>ERD & Schema Docs</span>
+                </button>
+                <span class="font-mono text-[11px] text-zinc-400">ACID / SQL</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SKILLS, EDUCATION & CERTIFICATIONS -->
+    <section id="credentials" class="py-20 sm:py-28 border-b border-black/10 dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="reveal mb-14">
+          <span class="text-xs font-mono uppercase tracking-widest text-champagne-600 dark:text-champagne-400">04 / Competencies & Pedigree</span>
+          <h2 class="mt-3 font-serif text-3xl sm:text-5xl tracking-tight">Capabilities, Education & Certifications</h2>
+        </div>
+
+        <!-- Categorized Skills Matrix -->
+        <div class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Category 1 -->
+          <div class="p-6 rounded-2xl border border-black/10 dark:border-white/10 bg-white/40 dark:bg-white/[0.02]">
+            <div class="flex items-center gap-2.5 mb-4">
+              <i data-lucide="brain-circuit" class="w-4 h-4 text-champagne-600 dark:text-champagne-400"></i>
+              <h3 class="text-xs font-mono uppercase tracking-wider font-semibold">AI, ML & Computer Vision</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">PyTorch</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">TensorFlow</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">Scikit-Learn</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">OpenCV</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">MediaPipe</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">Deep Learning</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">NLP</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">Computer Vision</span>
+            </div>
+          </div>
+
+          <!-- Category 2 -->
+          <div class="p-6 rounded-2xl border border-black/10 dark:border-white/10 bg-white/40 dark:bg-white/[0.02]">
+            <div class="flex items-center gap-2.5 mb-4">
+              <i data-lucide="terminal" class="w-4 h-4 text-champagne-600 dark:text-champagne-400"></i>
+              <h3 class="text-xs font-mono uppercase tracking-wider font-semibold">Programming, Data & Tools</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">Python</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">SQL (MySQL / PostgreSQL)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">Graph-Based Algorithms</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">Divide & Conquer</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">Git</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">Arduino IDE</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">Jupyter Notebook</span>
+            </div>
+          </div>
+
+          <!-- Category 3 -->
+          <div class="p-6 rounded-2xl border border-black/10 dark:border-white/10 bg-white/40 dark:bg-white/[0.02] md:col-span-2 lg:col-span-1">
+            <div class="flex items-center gap-2.5 mb-4">
+              <i data-lucide="briefcase" class="w-4 h-4 text-champagne-600 dark:text-champagne-400"></i>
+              <h3 class="text-xs font-mono uppercase tracking-wider font-semibold">Business Strategy & Growth</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">Business Strategy</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">Digital Marketing</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">Paid Advertising Campaigns</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">Search Engine Optimization (SEO)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">Social Media Management</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs bg-[#F3F1EC] dark:bg-[#16161A]">Web & Brand Management</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Certifications Split Grid -->
+        <div class="reveal mt-10 grid grid-cols-1 lg:grid-cols-12 gap-7">
+          <!-- Education Column -->
+          <div class="lg:col-span-6 p-7 rounded-2xl bg-[#F3F1EC] dark:bg-[#101013] border border-black/10 dark:border-white/10">
+            <h3 class="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">Academic Education</h3>
+            <div class="space-y-6">
+              <div class="pb-6 border-b border-black/10 dark:border-white/10">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <h4 class="font-serif text-2xl">Bachelor of Science in Computer Science (BSCS)</h4>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">University Computer Science Program</p>
+                  </div>
+                  <span class="text-xs font-mono px-2.5 py-1 rounded bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 shrink-0">
+                    2022 – 2026
+                  </span>
+                </div>
+                <p class="mt-3 text-xs font-mono text-champagne-600 dark:text-champagne-400">
+                  Cumulative GPA: 3.3 / 4.0
+                </p>
+              </div>
+
+              <div>
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <h4 class="font-serif text-2xl">GCE A-Levels (Computer Science)</h4>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Highbrow College</p>
+                  </div>
+                  <span class="text-xs font-mono px-2.5 py-1 rounded bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 shrink-0">
+                    2021 – 2022
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certifications Column -->
+          <div class="lg:col-span-6 p-7 rounded-2xl bg-[#F3F1EC] dark:bg-[#101013] border border-black/10 dark:border-white/10">
+            <h3 class="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">Verified Certifications</h3>
+            <ul class="divide-y divide-black/10 dark:divide-white/10">
+              <li class="py-3.5 first:pt-0 flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-sm font-semibold">Data Analyst Certificate</p>
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400">Analytics, Reporting & Data Interpretation</p>
+                </div>
+                <span class="text-xs font-mono text-champagne-600 dark:text-champagne-400 shrink-0">2026</span>
+              </li>
+              <li class="py-3.5 flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-sm font-semibold">Introduction to Database and SQL</p>
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400">Great Learning Academy</p>
+                </div>
+                <span class="text-xs font-mono text-zinc-500 shrink-0">Dec 2024</span>
+              </li>
+              <li class="py-3.5 flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-sm font-semibold">Graph Based Algorithms</p>
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400">Great Learning Academy</p>
+                </div>
+                <span class="text-xs font-mono text-zinc-500 shrink-0">Oct 2024</span>
+              </li>
+              <li class="py-3.5 last:pb-0 flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-sm font-semibold">Divide and Conquer Algorithms</p>
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400">Great Learning Academy</p>
+                </div>
+                <span class="text-xs font-mono text-zinc-500 shrink-0">Oct 2024</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT & EXECUTIVE INQUIRY SECTION -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          <!-- Left Column: Direct Channels -->
+          <div class="lg:col-span-6">
+            <span class="text-xs font-mono uppercase tracking-widest text-champagne-600 dark:text-champagne-400">05 / Direct Engagement</span>
+            <h2 class="mt-3 font-serif text-4xl sm:text-5xl tracking-tight leading-tight">
+              Let’s build systems that scale—technically and commercially.
+            </h2>
+            <p class="mt-4 text-zinc-600 dark:text-zinc-400 text-base leading-relaxed">
+              Available for leadership opportunities, strategic growth & digital marketing advisory, or AI/data engineering collaborations. Based in Karachi, Pakistan; collaborating globally.
+            </p>
+
+            <!-- Direct Contact Cards with Instant Copy -->
+            <div class="mt-8 space-y-3.5">
+              <!-- Email -->
+              <div class="flex items-center justify-between p-4 rounded-xl border border-black/10 dark:border-white/10 bg-[#F3F1EC]/70 dark:bg-[#101013]">
+                <a href="mailto:hadeedshaikh5@gmail.com" class="flex items-center gap-3.5 group">
+                  <div class="w-10 h-10 rounded-lg bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center">
+                    <i data-lucide="mail" class="w-4 h-4 text-champagne-600 dark:text-champagne-400"></i>
+                  </div>
+                  <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">Direct Email</span>
+                    <span class="text-sm font-medium group-hover:underline">hadeedshaikh5@gmail.com</span>
+                  </div>
+                </a>
+                <button type="button" onclick="copyText('hadeedshaikh5@gmail.com', 'Email address copied')" aria-label="Copy email address" class="p-2.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-zinc-500 hover:text-current transition-colors">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Phone / WhatsApp -->
+              <div class="flex items-center justify-between p-4 rounded-xl border border-black/10 dark:border-white/10 bg-[#F3F1EC]/70 dark:bg-[#101013]">
+                <a href="https://wa.me/923075263838" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 group">
+                  <div class="w-10 h-10 rounded-lg bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center">
+                    <i data-lucide="phone" class="w-4 h-4 text-champagne-600 dark:text-champagne-400"></i>
+                  </div>
+                  <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">Phone / WhatsApp</span>
+                    <span class="text-sm font-medium group-hover:underline">+92 307 5263838</span>
+                  </div>
+                </a>
+                <button type="button" onclick="copyText('+923075263838', 'Phone number copied')" aria-label="Copy phone number" class="p-2.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-zinc-500 hover:text-current transition-colors">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- LinkedIn -->
+              <div class="flex items-center justify-between p-4 rounded-xl border border-black/10 dark:border-white/10 bg-[#F3F1EC]/70 dark:bg-[#101013]">
+                <a href="https://www.linkedin.com/in/hadeed-shaikh" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 group">
+                  <div class="w-10 h-10 rounded-lg bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center">
+                    <i data-lucide="linkedin" class="w-4 h-4 text-champagne-600 dark:text-champagne-400"></i>
+                  </div>
+                  <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">LinkedIn Profile</span>
+                    <span class="text-sm font-medium group-hover:underline">linkedin.com/in/hadeed-shaikh</span>
+                  </div>
+                </a>
+                <a href="https://www.linkedin.com/in/hadeed-shaikh" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn" class="p-2.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-zinc-500 hover:text-current transition-colors">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Static-Compatible Mailto Inquiry Composer -->
+          <div class="lg:col-span-6 p-7 sm:p-9 rounded-2xl bg-[#F3F1EC] dark:bg-[#101013] border border-black/10 dark:border-white/10">
+            <h3 class="font-serif text-2xl sm:text-3xl">Compose Executive Brief</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+              Structures your inquiry and launches your default mail client directly addressed to Muhammad Hadeed.
+            </p>
+
+            <form id="inquiry-form" class="mt-6 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1.5">Your Name</label>
+                  <input id="sender-name" type="text" required placeholder="Alex Mercer" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#09090B] border border-black/10 dark:border-white/10 text-sm focus:outline-none focus:border-champagne-500" />
+                </div>
+                <div>
+                  <label for="sender-org" class="block text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1.5">Organization</label>
+                  <input id="sender-org" type="text" placeholder="Company or Venture" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#09090B] border border-black/10 dark:border-white/10 text-sm focus:outline-none focus:border-champagne-500" />
+                </div>
+              </div>
+
+              <div>
+                <label for="inquiry-focus" class="block text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1.5">Mandate Area</label>
+                <select id="inquiry-focus" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#09090B] border border-black/10 dark:border-white/10 text-sm focus:outline-none focus:border-champagne-500">
+                  <option value="Business Strategy & Digital Growth">Business Strategy & Digital Growth</option>
+                  <option value="Paid Advertising, SEO & Brand Management">Paid Advertising, SEO & Brand Management</option>
+                  <option value="AI, Computer Vision & Data Analytics">AI, Computer Vision & Data Analytics</option>
+                  <option value="Hybrid Leadership / Full-Time Role">Hybrid Leadership / Full-Time Role</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="inquiry-message" class="block text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1.5">Project or Role Context</label>
+                <textarea id="inquiry-message" rows="4" required placeholder="Share objectives, timeline, or key deliverables..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#09090B] border border-black/10 dark:border-white/10 text-sm focus:outline-none focus:border-champagne-500"></textarea>
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-obsidian-950 dark:bg-alabaster-50 text-alabaster-50 dark:text-obsidian-950 text-sm font-semibold hover:opacity-90 transition-opacity">
+                  <span>Open in Email Client</span>
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+                <button type="button" id="copy-brief-btn" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl border border-black/15 dark:border-white/15 text-xs font-mono uppercase tracking-wider hover:border-champagne-500 transition-colors">
+                  <i data-lucide="clipboard" class="w-3.5 h-3.5"></i>
+                  <span>Copy Text</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Executive Footer -->
+  <footer class="border-t border-black/10 dark:border-white/10 py-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <div class="flex items-center gap-2">
+        <span class="font-serif text-base text-zinc-900 dark:text-zinc-100">Muhammad Hadeed</span>
+        <span>•</span>
+        <span>Karachi, Pakistan</span>
+      </div>
+      <div class="font-mono">
+        Business Strategy × Computer Science & AI
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Logic -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // 1. Theme Management (Respects system preference + persists toggle)
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem('mh-theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        htmlEl.classList.add('dark');
+      } else {
+        htmlEl.classList.remove('dark');
+      }
+    }
+    initTheme();
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('mh-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // 2. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 3. Non-Blocking Toast Helper (Replaces alert())
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 3000);
+    }
+
+    // 4. Reliable Clipboard Copy (Works cleanly inside sandboxed iframes & GitHub Pages)
+    function copyText(text, feedbackMessage) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(feedbackMessage || 'Copied to clipboard');
+      } catch (err) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Placeholder trigger for GitHub / Architecture links before live URLs are attached
+    function triggerRepoNotice(projectName) {
+      showToast(`${projectName}: Add your GitHub or demo URL here before export.`);
+    }
+
+    // 5. Project Domain Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        // Update active button styles
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-obsidian-950', 'dark:bg-alabaster-50', 'text-alabaster-50', 'dark:text-obsidian-950');
+          b.classList.add('text-zinc-600', 'dark:text-zinc-400');
+        });
+        btn.classList.add('bg-obsidian-950', 'dark:bg-alabaster-50', 'text-alabaster-50', 'dark:text-obsidian-950');
+        btn.classList.remove('text-zinc-600', 'dark:text-zinc-400');
+
+        // Filter cards
+        projectCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 6. Executive Inquiry Mailto Builder & Copy Brief
+    const inquiryForm = document.getElementById('inquiry-form');
+    const copyBriefBtn = document.getElementById('copy-brief-btn');
+
+    function buildInquiryPayload() {
+      const name = document.getElementById('sender-name').value.trim();
+      const org = document.getElementById('sender-org').value.trim();
+      const focus = document.getElementById('inquiry-focus').value;
+      const msg = document.getElementById('inquiry-message').value.trim();
+
+      const subject = `[Portfolio Inquiry] ${focus} — ${name}${org ? ' (' + org + ')' : ''}`;
+      const body = `Hello Muhammad Hadeed,\n\nName: ${name}\nOrganization: ${org || 'N/A'}\nMandate Area: ${focus}\n\nContext:\n${msg}\n`;
+      return { subject, body };
+    }
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const { subject, body } = buildInquiryPayload();
+      const mailtoUrl = `mailto:hadeedshaikh5@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoUrl;
+      showToast('Launching email client with structured brief...');
+    });
+
+    copyBriefBtn.addEventListener('click', () => {
+      const { subject, body } = buildInquiryPayload();
+      copyText(`${subject}\n\n${body}`, 'Inquiry brief copied to clipboard');
+    });
+
+    // 7. Subtle Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
