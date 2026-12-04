@@ -83,12 +83,123 @@
 
     /* Subtle Architectural Grid Overlay */
     .architectural-grid {
-      background-size: 64px 64px;
+      background-size: 56px 56px;
       background-image: 
-        linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
-      mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
+        linear-gradient(to right, rgba(197, 162, 103, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(197, 162, 103, 0.22) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 90% 80% at 50% 38%, #000 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 38%, #000 50%, transparent 100%);
+      animation: gridDrift 16s linear infinite;
+    }
+
+    html.dark .architectural-grid {
+      background-image: 
+        linear-gradient(to right, rgba(212, 184, 134, 0.24) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 184, 134, 0.24) 1px, transparent 1px);
+    }
+
+    @keyframes gridDrift {
+      0% {
+        background-position: 0px 0px;
+      }
+      100% {
+        background-position: 56px 56px;
+      }
+    }
+
+    /* Prominent Luxury Ambient Champagne Orbs, Orbital Rings & Light Beams */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(42px, -32px, 0) scale(1.12);
+      }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(-38px, 28px, 0) scale(1.08);
+      }
+    }
+
+    @keyframes spinSlow {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes spinReverseSlow {
+      0% {
+        transform: rotate(360deg);
+      }
+      100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    @keyframes beamSweepHorizontal {
+      0% {
+        transform: translateX(-30%);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      80% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(130%);
+        opacity: 0;
+      }
+    }
+
+    @keyframes beamSweepVertical {
+      0% {
+        transform: translateY(-30%);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      80% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(130%);
+        opacity: 0;
+      }
+    }
+
+    .luxury-orb-1 {
+      animation: floatSlow 10s ease-in-out infinite;
+    }
+
+    .luxury-orb-2 {
+      animation: floatReverse 12s ease-in-out infinite;
+    }
+
+    .luxury-ring-cw {
+      animation: spinSlow 36s linear infinite;
+    }
+
+    .luxury-ring-ccw {
+      animation: spinReverseSlow 48s linear infinite;
+    }
+
+    .luxury-beam-h {
+      animation: beamSweepHorizontal 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .luxury-beam-v {
+      animation: beamSweepVertical 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
     /* Smooth Reveal Animations */
@@ -181,8 +292,32 @@
 
   <main id="top">
     <!-- 1. HERO SECTION -->
-    <section class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-black/10 dark:border-white/10 overflow-hidden">
+    <section id="hero-banner" class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-black/10 dark:border-white/10 overflow-hidden">
+      <!-- Moving Champagne Architectural Grid -->
       <div class="absolute inset-0 architectural-grid pointer-events-none"></div>
+
+      <!-- Luxury Ambient Champagne Glow Orbs (More Prominent) -->
+      <div class="luxury-orb-1 absolute -top-24 right-[4%] w-[30rem] h-[30rem] rounded-full bg-champagne-500/25 dark:bg-champagne-400/20 blur-3xl pointer-events-none"></div>
+      <div class="luxury-orb-2 absolute bottom-[-6rem] left-[2%] w-[26rem] h-[26rem] rounded-full bg-champagne-600/20 dark:bg-champagne-500/15 blur-3xl pointer-events-none"></div>
+
+      <!-- Rotating Luxury Precision Orbital Rings (Right Backdrop) -->
+      <div class="hidden sm:flex items-center justify-center absolute right-[-6rem] lg:right-[3%] top-1/2 -translate-y-1/2 w-[30rem] h-[30rem] pointer-events-none">
+        <div class="luxury-ring-cw absolute inset-0 rounded-full border border-dashed border-champagne-600/30 dark:border-champagne-400/25"></div>
+        <div class="luxury-ring-ccw absolute inset-10 rounded-full border border-champagne-600/25 dark:border-champagne-400/20">
+          <span class="w-2.5 h-2.5 rounded-full bg-champagne-500 shadow-[0_0_12px_rgba(197,162,103,0.9)] absolute -top-1.5 left-1/2 -translate-x-1/2"></span>
+        </div>
+        <div class="luxury-ring-cw absolute inset-24 rounded-full border border-champagne-600/20 dark:border-champagne-400/15">
+          <span class="w-2 h-2 rounded-full bg-champagne-400 shadow-[0_0_10px_rgba(212,184,134,0.85)] absolute -bottom-1 left-1/2 -translate-x-1/2"></span>
+        </div>
+      </div>
+
+      <!-- Prominent Traveling Golden Grid Light Beams -->
+      <div class="luxury-beam-h absolute top-[28%] left-0 w-96 h-[1.5px] bg-gradient-to-r from-transparent via-champagne-500 to-transparent shadow-[0_0_14px_rgba(197,162,103,0.8)] pointer-events-none"></div>
+      <div class="luxury-beam-h absolute top-[72%] left-0 w-80 h-[1.5px] bg-gradient-to-r from-transparent via-champagne-400 to-transparent shadow-[0_0_14px_rgba(212,184,134,0.8)] pointer-events-none" style="animation-delay: 3.2s;"></div>
+      <div class="luxury-beam-v absolute top-0 right-[26%] w-[1.5px] h-72 bg-gradient-to-b from-transparent via-champagne-500 to-transparent shadow-[0_0_14px_rgba(197,162,103,0.8)] pointer-events-none"></div>
+
+      <!-- Interactive Cursor Spotlight -->
+      <div id="hero-spotlight" class="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-500" style="background: radial-gradient(560px circle at var(--mouse-x, 50%) var(--mouse-y, 40%), rgba(197, 162, 103, 0.2), transparent 70%);"></div>
 
       <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
         <!-- Executive Status Pill -->
@@ -995,6 +1130,23 @@
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 8. Luxury Hero Spotlight & Subtle Parallax
+    const heroBanner = document.getElementById('hero-banner');
+    const heroSpotlight = document.getElementById('hero-spotlight');
+    if (heroBanner && heroSpotlight) {
+      heroBanner.addEventListener('mousemove', (e) => {
+        const rect = heroBanner.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        heroSpotlight.style.setProperty('--mouse-x', `${x}px`);
+        heroSpotlight.style.setProperty('--mouse-y', `${y}px`);
+        heroSpotlight.style.opacity = '1';
+      });
+      heroBanner.addEventListener('mouseleave', () => {
+        heroSpotlight.style.opacity = '0';
+      });
+    }
   </script>
 </body>
 </html>
